@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>АНС: Вопросы к зачету (50 тем)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card-bg: #1e293b;
+    --text: #e2e8f0;
+    --accent: #38bdf8;
+    --border: #334155;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    line-height: 1.6;
+    padding: 40px 20px;
+    background-image: radial-gradient(circle at 15% 50%, rgba(56, 189, 248, 0.08), transparent 25%),
+                      radial-gradient(circle at 85% 30%, rgba(168, 85, 247, 0.08), transparent 25%);
+  }
+
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  h1 {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    color: #fff;
+    text-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+  }
+
+  .subtitle { text-align: center; color: #94a3b8; margin-bottom: 40px; font-size: 1.1rem; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 4px; height: 100%;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    border-color: var(--accent);
+  }
+
+  .card:hover::before { width: 100%; opacity: 0.1; }
+
+  .card-num {
+    font-size: 0.9rem;
+    color: var(--accent);
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .card-title { font-size: 1.1rem; font-weight: 600; color: #fff; line-height: 1.4; }
+
+  /* Модальное окно */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+    padding: 20px;
+  }
+
+  .modal-overlay.active { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 850px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 40px;
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+
+  .modal-overlay.active .modal { transform: translateY(0); }
+
+  .close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+  .close-btn:hover { color: #fff; }
+
+  .modal h2 { color: var(--accent); margin-bottom: 20px; padding-right: 30px; font-size: 1.5rem; }
+
+  .modal-content p { margin-bottom: 15px; color: #cbd5e1; }
+  .modal-content ul { margin-left: 20px; margin-bottom: 20px; color: #cbd5e1; }
+  .modal-content li { margin-bottom: 8px; }
+
+  /* Стиль для картинок */
+  .topic-image {
+    width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    background: #0f172a;
+    border-radius: 12px;
+    margin: 25px 0;
+    padding: 10px;
+    border: 1px solid var(--border);
+  }
+
+  /* Блок с фактом */
+  .fact-box {
+    background: rgba(56, 189, 248, 0.1);
+    border-left: 4px solid var(--accent);
+    padding: 20px;
+    border-radius: 0 8px 8px 0;
+    margin-top: 25px;
+  }
+
+  .fact-box strong { color: var(--accent); display: block; margin-bottom: 5px; font-size: 1.1rem; }
+
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+  @media (max-width: 600px) {
+    .modal { padding: 25px; }
+    .modal h2 { font-size: 1.3rem; }
+    h1 { font-size: 1.6rem; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🧠 Перечень вопросов к зачету по АНС</h1>
+  <p class="subtitle">50 тем • Нажмите на любую карточку, чтобы изучить материал</p>
+  <div class="grid" id="grid"></div>
+</div>
+
+<!-- Модальное окно -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="close-btn" id="closeBtn">✕</button>
+    <h2 id="modalTitle">Заголовок</h2>
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+  const topics = [
+    // 1-10
+    {
+      id: 1,
+      title: "Строение нейрона и нервного волокна. Ультраструктура нейронов.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Neuron_Hand-tuned.svg/800px-Neuron_Hand-tuned.svg.png",
+      content: `<p><strong>Нейрон</strong> — структурно-функциональная единица нервной системы. Состоит из тела (сомы) и отростков (дендритов и аксона).</p><ul><li><strong>Сома:</strong> содержит ядро, митохондрии, рибосомы (тигроид).</li><li><strong>Дендриты:</strong> короткие ветвящиеся отростки, принимающие сигналы.</li><li><strong>Аксон:</strong> длинный отросток, передающий импульс. Покрыт миелином.</li></ul>`,
+      fact: "В теле нейрона находится вещество — <b>тигроид</b> (глыбки Ниссля). При истощении нейрона тигроид исчезает."
+    },
+    {
+      id: 2,
+      title: "Типы нейронов, их классификации.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Types_of_Neurons_%28Sensory%2C_Motor%2C_Interneuron%29.jpg/800px-Types_of_Neurons_%28Sensory%2C_Motor%2C_Interneuron%29.jpg",
+      content: `<ul><li><strong>По отросткам:</strong> униполярные, биполярные (сетчатка), мультиполярные (ЦНС), псевдоуниполярные (ганглии).</li><li><strong>По функции:</strong> чувствительные, двигательные, вставочные.</li></ul>`,
+      fact: "Самый длинный аксон в организме человека принадлежит нейронам, идущим от спинного мозга до пальцев ног. Его длина может достигать 1 метра!"
+    },
+    {
+      id: 3,
+      title: "Нейронная доктрина. Нейрогенез. Рождение и смерть нейронов.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Neurogenesis_in_the_adult_brain.jpg/800px-Neurogenesis_in_the_adult_brain.jpg",
+      content: `<p><strong>Нейронная доктрина</strong> (Рамон-и-Кахаль): нейроны — отдельные единицы, контактирующие через синапсы. <strong>Нейрогенез</strong> идет в гиппокампе. Смерть: апоптоз (запрограммированная) и некроз.</p>`,
+      fact: "В момент рождения у человека около 86 миллиардов нейронов. Многие отмирают (апоптоз), оставляя только самые сильные связи."
+    },
+    {
+      id: 4,
+      title: "Основные этапы эмбриогенеза центральной нервной системы человека.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Neural_tube_formation.svg/800px-Neural_tube_formation.svg.png",
+      content: `<p><strong>Нейруляция:</strong> утолщение эктодермы → нервная трубка (замыкается на 22-24 день). Передняя часть становится мозгом, задняя — спинным.</p>`,
+      fact: "Если трубка не замыкается, развиваются пороки: анэнцефалия или спинномозговая грыжа. В этот период критически важен прием фолиевой кислоты."
+    },
+    {
+      id: 5,
+      title: "Определение синапса. Структура синапса. Виды синапсов.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Synapse_diag1.png/800px-Synapse_diag1.png",
+      content: `<p><strong>Синапс</strong> — место контакта нейронов. Состоит из пресинаптической мембраны (с везикулами), синаптической щели (20-30 нм) и постсинаптической мембраны (с рецепторами).</p>`,
+      fact: "Передача сигнала занимает всего <b>0,5 миллисекунды</b>! Нейромедиаторы разрушаются ферментами или возвращаются обратно."
+    },
+    {
+      id: 6,
+      title: "Типы глиальных клеток. Отличия глии и нейронов.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Glial_Cells_%28Astrocytes%2C_Oligodendrocytes%2C_Microglia%29.jpg/800px-Glial_Cells_%28Astrocytes%2C_Oligodendrocytes%2C_Microglia%29.jpg",
+      content: `<p><strong>Глия:</strong> астроциты (питание), олигодендроциты (миелин в ЦНС), Шванновские клетки (миелин в ПНС), микроглия (защита). Глия не имеет отростков и способна делиться.</p>`,
+      fact: "Клеток глии в мозге <b>больше, чем нейронов</b> (по разным данным от 10 до 50 раз в некоторых отделах)."
+    },
+    {
+      id: 7,
+      title: "Образование миелиновой оболочки. Цереброспинальная жидкость.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Myelinated_neuron.jpg/800px-Myelinated_neuron.jpg",
+      content: `<p><strong>Миелин</strong> изолирует аксоны. В ПНС — Шванновские клетки, в ЦНС — олигодендроциты. Между ними <b>перехваты Ранвье</b>. <strong>Ликвор</strong> вырабатывается сосудистыми сплетениями.</p>`,
+      fact: "Ликвор обновляется <b>3-4 раза в сутки</b>. Его объем 120-150 мл, он служит амортизатором при ударах."
+    },
+    {
+      id: 8,
+      title: "Развитие отделов ЦНС, желудочков и оболочек мозга.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Embryonic_brain_development.png/800px-Embryonic_brain_development.png",
+      content: `<p>Из 3 пузырей: передний (полушария, промежуточный), средний, ромбовидный (мозжечок, мост, продолговатый). Оболочки: Твердая, паутинная, мягкая.</p>`,
+      fact: "Если изгибы трубки нарушаются, возникает <b>лИссэнцефалия</b> (гладкий мозг), когда извилин нет вообще."
+    },
+    {
+      id: 9,
+      title: "Характеристика головного мозга. Основные отделы.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Brain_Anatomy_%28Lobes%29.jpg/800px-Brain_Anatomy_%28Lobes%29.jpg",
+      content: `<ul><li><strong>Ствол:</strong> продолговатый, мост, средний.</li><li><strong>Мозжечок:</strong> координация.</li><li><strong>Передний мозг:</strong> промежуточный и полушария.</li></ul>`,
+      fact: "Мозг потребляет около <b>20% всей энергии тела</b>, хотя составляет всего 2% массы."
+    },
+    {
+      id: 10,
+      title: "Строение серого вещества головного мозга.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Brain_Gray_Matter_vs_White_Matter.jpg/800px-Brain_Gray_Matter_vs_White_Matter.jpg",
+      content: `<ul><li><strong>Кора:</strong> извилины и борозды, толщина 2-4 мм.</li><li><strong>Базальные ядра:</strong> глубоко внутри.</li><li><strong>Ядра ствола:</strong> таламус, гипоталамус.</li></ul>`,
+      fact: "Кора содержит 14–16 млрд нейронов! Если растянуть все извилины, она займет площадь <b>около 2,5 кв. метров</b>."
+    },
+
+    // 11-20
+    {
+      id: 11,
+      title: "Особенности строения белого вещества головного мозга, виды проводящих путей.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/White_matter_tracts.png/800px-White_matter_tracts.png",
+      content: `<p><strong>Белое вещество</strong> — отростки нейронов, покрытые миелином. <strong>Пути:</strong> ассоциативные (внутри полушария), комиссуральные (между полушариями), проекционные (к спинному мозгу).</p>`,
+      fact: "Мозолистое тело состоит примерно из 200-250 миллионов нервных волокон. Оно передает информацию между полушариями со скоростью до 120 м/с!"
+    },
+    {
+      id: 12,
+      title: "Оболочки, сосудистые сплетения, полости головного мозга.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Meninges.jpg/800px-Meninges.jpg",
+      content: `<p><strong>Оболочки:</strong> Твердая, Паутинная, Мягкая. <strong>Сосудистые сплетения:</strong> вырабатывают ликвор в желудочках. <strong>Полости:</strong> 4 желудочка.</p>`,
+      fact: "В сосудистых сплетениях ежедневно вырабатывается около 500 мл ликвора, но в мозге его постоянно находится всего 150 мл."
+    },
+    {
+      id: 13,
+      title: "Строение спинного мозга. Серое вещество спинного мозга.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Spinal_cord_cross_section.svg/800px-Spinal_cord_cross_section.svg.png",
+      content: `<p>Спинной мозг разделен на сегменты. В центре — канал. <strong>Серое вещество</strong> на срезе напоминает бабочку. Передние рога — двигательные, задние — чувствительные.</p>`,
+      fact: "Спинной мозг взрослого человека заканчивается на уровне 1-2 поясничного позвонка, а не идет до самого копчика."
+    },
+    {
+      id: 14,
+      title: "Строение белого вещества – проводящих путей спинного мозга.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Spinal_cord_tracts.svg/800px-Spinal_cord_tracts.svg.png",
+      content: `<p>Белое вещество образует канатики (передние, боковые, задние). <strong>Пути:</strong> восходящие (чувствительные) и нисходящие (двигательные).</p>`,
+      fact: "В спинном мозге есть путь, который передает сигнал от рецепторов боли почти мгновенно — он называется спиноталамическим."
+    },
+    {
+      id: 15,
+      title: "Стволовые отделы головного мозга, ретикулярная формация.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Brainstem_anterior_view.svg/800px-Brainstem_anterior_view.svg.png",
+      content: `<p><strong>Ствол:</strong> продолговатый, мост, средний мозг. <strong>Ретикулярная формация</strong> регулирует бодрствование, тонус мышц и работу органов.</p>`,
+      fact: "Ретикулярная формация работает как «фильтр», решая, какие сигналы пропустить в кору, чтобы вы не просыпались от каждого шороха."
+    },
+    {
+      id: 16,
+      title: "Черепномозговые нервы, их ядра, основные группы.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Brain_human_cranial_nerves.svg/800px-Brain_human_cranial_nerves.svg.png",
+      content: `<p>12 пар нервов. <strong>Чувствительные:</strong> I, II, VIII. <strong>Двигательные:</strong> III, IV, VI, XI, XII. <strong>Смешанные:</strong> V, VII, IX, X.</p>`,
+      fact: "Блуждающий нерв (X пара) — самый длинный. Он иннервирует сердце, легкие и органы брюшной полости."
+    },
+    {
+      id: 17,
+      title: "Продолговатый мозг, общие черты строения. Сходство со спинным.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Medulla_oblongata_anatomy.svg/800px-Medulla_oblongata_anatomy.svg.png",
+      content: `<p>Прямое продолжение спинного. Отвечает за дыхание, кровообращение. Сохраняет сегментарное строение.</p>`,
+      fact: "Продолговатый мозг содержит центр чихания, кашля и рвоты. Именно он заставляет вас кашлять, если еда попала не в то горло."
+    },
+    {
+      id: 18,
+      title: "Строение серого вещества продолговатого мозга. Черепные нервы.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Gray697.png/800px-Gray697.png",
+      content: `<p>Ядра: оливы (координация), ядра IX-XII пар черепных нервов.</p>`,
+      fact: "Оливы в продолговатом мозге помогают мозжечку корректировать движения и поддерживать равновесие."
+    },
+    {
+      id: 19,
+      title: "Особенности строения белого вещества продолговатого мозга.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Medulla_oblongata_tracts.png/800px-Medulla_oblongata_tracts.png",
+      content: `<p>Пирамиды и ножки. <strong>Пирамидный путь</strong> (перекрещивается здесь) и пути глубокой чувствительности.</p>`,
+      fact: "В продолговатом мозге происходит <b>перекрест пирамид</b>. Именно поэтому правое полушарие управляет левой стороной тела."
+    },
+    {
+      id: 20,
+      title: "Черепные нервы и их ядра в заднем мозгу.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Pons_and_medulla_nerves.png/800px-Pons_and_medulla_nerves.png",
+      content: `<p>Задний мозг (мост и мозжечок) содержит ядра V, VI, VII, VIII пар. Отвечают за чувствительность лица, мимику, слух.</p>`,
+      fact: "Лицевой нерв (VII) управляет улыбкой. При его воспалении развивается паралич Белла, когда половина лица перестает двигаться."
+    },
+
+    // 21-30
+    {
+      id: 21,
+      title: "Строение серого и белого вещества моста.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Pons_anatomy.svg/800px-Pons_anatomy.svg.png",
+      content: `<p><strong>Мост:</strong> базилярная часть и покрышка. Серое вещество — ядра нервов и собственные ядра. Белое — продольные и поперечные волокна.</p>`,
+      fact: "Через мост проходит слуховой путь, поэтому при кровоизлиянии здесь может возникнуть шум в ушах."
+    },
+    {
+      id: 22,
+      title: "Ромбовидная ямка. Четвертый желудочек.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Rhomboid_fossa.png/800px-Rhomboid_fossa.png",
+      content: `<p><strong>Ромбовидная ямка</strong> — дно IV желудочка, где лежат ядра черепных нервов. <strong>IV желудочек</strong> заполнен ликвором.</p>`,
+      fact: "На дне ромбовидной ямки есть «мозговые полоски» — место, где ликвор выходит в субарахноидальное пространство."
+    },
+    {
+      id: 23,
+      title: "Строение мозжечка, его основные части.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Cerebellum_animation_small.gif/400px-Cerebellum_animation_small.gif",
+      content: `<p>Состоит из двух полушарий и червя. Покрыт извилинами (листками). Функции: координация, равновесие, тонус.</p>`,
+      fact: "Хотя мозжечок занимает всего 10% объема мозга, в нем содержится более <b>50% всех нейронов</b> ЦНС!"
+    },
+    {
+      id: 24,
+      title: "Особенности строения серого и белого вещества мозжечка.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Cerebellar_cortex_layers.png/800px-Cerebellar_cortex_layers.png",
+      content: `<p>Серое вещество: кора (3 слоя) и ядра (зубчатое и др.). Белое вещество образует «древо жизни».</p>`,
+      fact: "На срезе мозжечка белое вещество выглядит как дерево с ветвями. Это одно из самых красивых анатомических образований."
+    },
+    {
+      id: 25,
+      title: "Строение среднего мозга. Серое вещество. Черепные нервы.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Midbrain_section.png/800px-Midbrain_section.png",
+      content: `<p>Крыша (четверохолмие) и ножки мозга. Ядра: красное ядро, черная субстанция, III и IV пары нервов.</p>`,
+      fact: "Черная субстанция вырабатывает дофамин. При ее дегенерации развивается болезнь Паркинсона."
+    },
+    {
+      id: 26,
+      title: "Белое вещество среднего мозга, проводящие пути.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Midbrain_tracts.png/800px-Midbrain_tracts.png",
+      content: `<p>Ножки мозга и покрышка. Восходящие (слух, чувствительность) и нисходящие (движение) пути.</p>`,
+      fact: "Через средний мозг проходит <b>водопровод мозга</b> (Сильвиев водопровод), соединяющий III и IV желудочки. Его диаметр всего 2-3 мм."
+    },
+    {
+      id: 27,
+      title: "Основные отделы промежуточного мозга. Строение таламуса.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Diencephalon_anatomy.png/800px-Diencephalon_anatomy.png",
+      content: `<p>Таламус, гипоталамус, эпиталамус. <strong>Таламус</strong> — коллектор чувствительности (все сигналы кроме обоняния идут через него).</p>`,
+      fact: "Таламус работает как «сортировочный центр». Если его повредить, человек может перестать чувствовать боль."
+    },
+    {
+      id: 28,
+      title: "Гипоталамус. Гипоталамо-гипофизарный комплекс.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Hypothalamus_and_pituitary_gland.png/800px-Hypothalamus_and_pituitary_gland.png",
+      content: `<p>Высший центр вегетативной регуляции (температура, голод, эмоции). Управляет гипофизом через гормоны.</p>`,
+      fact: "Гипоталамус размером с горошину, но контролирует всю эндокринную систему и поддерживает гомеостаз."
+    },
+    {
+      id: 29,
+      title: "Эпиталамус и коленчатые тела промежуточного мозга.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Epithalamus.png/800px-Epithalamus.png",
+      content: `<p><strong>Эпиталамус:</strong> эпифиз (вырабатывает мелатонин). <strong>Коленчатые тела:</strong> латеральные (зрение), медиальные (слух).</p>`,
+      fact: "Эпифиз (шишковидная железа) имеет сходство с глазом у рептилий и реагирует на свет, регулируя сон."
+    },
+    {
+      id: 30,
+      title: "Строение больших полушарий головного мозга. Доли.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Brain_Anatomy_%28Lobes%29.jpg/800px-Brain_Anatomy_%28Lobes%29.jpg",
+      content: `<p>Доли: Лобная (движение, речь), Теменная (чувствительность), Височная (слух, память), Затылочная (зрение).</p>`,
+      fact: "У человека лобные доли занимают около 30% всей коры. Именно они отвечают за самоконтроль."
+    },
+
+    // 31-40
+    {
+      id: 31,
+      title: "Строение белого вещества полушарий, проводящие пути.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/White_matter_tracts.png/800px-White_matter_tracts.png",
+      content: `<p>Ассоциативные (связывают извилины), комиссуральные (мозолистое тело), проекционные (внутренняя капсула).</p>`,
+      fact: "Внутренняя капсула — это «узкое место» в белом веществе. Кровоизлияние в нее часто вызывает паралич."
+    },
+    {
+      id: 32,
+      title: "Борозды и извилины лобной доли.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Lateral_sulci_and_gyri.png/800px-Lateral_sulci_and_gyri.png",
+      content: `<p>Центральная борозда (Роландова). Прецентральная извилина (двигательная), центр Брока (моторная речь).</p>`,
+      fact: "Центр Брока был открыт в 1861 году. Его повреждение приводит к тому, что человек понимает речь, но не может говорить."
+    },
+    {
+      id: 33,
+      title: "Борозды и извилины теменной доли.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Lateral_sulci_and_gyri.png/800px-Lateral_sulci_and_gyri.png",
+      content: `<p>Постцентральная извилина (чувствительная), верхняя и нижняя теменные дольки. Центр стереогноза.</p>`,
+      fact: "Постцентральная извилина содержит «карту тела» — каждый участок коры отвечает за чувствительность определенной части тела."
+    },
+    {
+      id: 34,
+      title: "Борозды и извилины височной доли.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Lateral_sulci_and_gyri.png/800px-Lateral_sulci_and_gyri.png",
+      content: `<p>Сильвиева борозда. Верхняя, средняя, нижняя извилины. Центр Вернике (понимание речи), гиппокамп.</p>`,
+      fact: "В височной доле находится гиппокамп — центр памяти. При его повреждении человек теряет способность запоминать новое."
+    },
+    {
+      id: 35,
+      title: "Борозды и извилины затылочной доли.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Lateral_sulci_and_gyri.png/800px-Lateral_sulci_and_gyri.png",
+      content: `<p>Шпорная борозда. Первичные зрительные центры (клин, язычная извилина).</p>`,
+      fact: "Зрительная кора устроена так, что каждый участок сетчатки глаза проецируется на строго определенный участок затылочной коры."
+    },
+    {
+      id: 36,
+      title: "Классификация борозд полушарий, цитоархитектоника коры.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Cortical_layers.png/800px-Cortical_layers.png",
+      content: `<p>Борозды: постоянные и непостоянные. Кора состоит из 6 слоев (молекулярный, зернистые, пирамидные и т.д.).</p>`,
+      fact: "Толщина коры варьируется от 1,5 мм (в зрительной зоне) до 4,5 мм (в двигательной зоне)."
+    },
+    {
+      id: 37,
+      title: "Общее строение и архитектоника коры больших полушарий.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Cortical_layers.png/800px-Cortical_layers.png",
+      content: `<p>Экранный принцип. Нейроны: пирамидные, звездчатые, веретеновидные.</p>`,
+      fact: "В коре преобладают пирамидные клетки. Гигантские пирамиды Беца (в моторной зоне) достигают 120 микрометров в длину."
+    },
+    {
+      id: 38,
+      title: "Этапы созревания головного мозга.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Brain_development.png/800px-Brain_development.png",
+      content: `<p>Гетерохронное развитие. Внутриутробно — закладка, после рождения — миелинизация и рост синапсов, в подростковом — созревание лобных долей.</p>`,
+      fact: "Мозг человека завершает структурное созревание примерно к 25 годам. Поэтому подростки часто импульсивны."
+    },
+    {
+      id: 39,
+      title: "Цитоархитектонические поля коры больших полушарий.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Brodmann_areas.png/800px-Brodmann_areas.png",
+      content: `<p><strong>Поля Бродмана</strong> (всего 52). Поле 4 — двигательное, 17 — зрительное, 41,42 — слуховые.</p>`,
+      fact: "Карта полей Бродмана, созданная еще в 1909 году, до сих пор используется нейрохирургами при планировании операций."
+    },
+    {
+      id: 40,
+      title: "Лимбическая система мозга.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Limbic_system.svg/800px-Limbic_system.svg.png",
+      content: `<p>Гиппокамп (память), миндалина (страх), поясная извилина, обонятельная луковица, гипоталамус.</p>`,
+      fact: "Миндалина активируется за доли секунды до осознания опасности. Поэтому вы сначала пугаетесь, а потом понимаете, что это шум."
+    },
+
+    // 41-50
+    {
+      id: 41,
+      title: "Ретикулярная формация мозга.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Reticular_formation.png/800px-Reticular_formation.png",
+      content: `<p>Сеть нейронов в стволе. Восходящая часть регулирует сон/бодрствование, нисходящая — тонус мышц.</p>`,
+      fact: "Повреждение восходящей части ретикулярной формации приводит к коме, даже если кора работает нормально."
+    },
+    {
+      id: 42,
+      title: "Проводящие пути спинного и головного мозга.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Spinal_cord_tracts.png/800px-Spinal_cord_tracts.png",
+      content: `<p>Восходящие (Голля и Бурдаха, спиноталамический) и нисходящие (пирамидные, экстрапирамидные).</p>`,
+      fact: "Каждый восходящий путь имеет свою «станцию» переключения. Например, путь боли обязательно идет через таламус."
+    },
+    {
+      id: 43,
+      title: "Желудочки головного мозга, особенности строения.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Ventricular_system.png/800px-Ventricular_system.png",
+      content: `<p>Боковые (I, II), III, IV. В них находятся сосудистые сплетения, вырабатывающие ликвор.</p>`,
+      fact: "Самое большое количество ликвора вырабатывается в боковых желудочках. При нарушении оттока развивается гидроцефалия."
+    },
+    {
+      id: 44,
+      title: "Оболочки головного и спинного мозга.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Meninges.jpg/800px-Meninges.jpg",
+      content: `<p>Твердая (защита), Паутинная (без сосудов), Мягкая (с сосудами).</p>`,
+      fact: "Воспаление оболочек мозга называется менингитом. Это опасное заболевание, требующее немедленной госпитализации."
+    },
+    {
+      id: 45,
+      title: "Черепномозговые нервы, группы черепных нервов.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Brain_human_cranial_nerves.svg/800px-Brain_human_cranial_nerves.svg.png",
+      content: `<p>12 пар. Чувствительные, двигательные, смешанные. Самый крупный — тройничный (V).</p>`,
+      fact: "Обонятельный нерв (I) — единственный, который не проходит через таламус, а идет прямо в кору."
+    },
+    {
+      id: 46,
+      title: "Функциональная специализация областей коры.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Cortical_functional_areas.png/800px-Cortical_functional_areas.png",
+      content: `<p>Моторная (прецентральная), Сенсорная (постцентральная), Ассоциативные (лобная, теменная, височная).</p>`,
+      fact: "Ассоциативные зоны занимают у человека около 70% всей коры. Именно они отвечают за абстрактное мышление."
+    },
+    {
+      id: 47,
+      title: "Индивидуальная изменчивость плаща. Асимметрия полушарий.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Brain_hemispheres_asymmetry.png/800px-Brain_hemispheres_asymmetry.png",
+      content: `<p>У каждого человека уникальное расположение борозд. Асимметрия: левое (логика, речь) и правое (образы, пространство).</p>`,
+      fact: "У музыкантов и полиглотов кора в определенных зонах толще, чем у остальных людей."
+    },
+    {
+      id: 48,
+      title: "Филогенетические особенности строения больших полушарий.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Brain_evolution.png/800px-Brain_evolution.png",
+      content: `<p>Архикортекс (обоняние), Палеокортекс (лимбическая система), Неокортекс (новая кора, 90% у человека).</p>`,
+      fact: "У человека неокортекс развит гораздо сильнее, чем у животных. Это основа нашего сознания и интеллекта."
+    },
+    {
+      id: 49,
+      title: "Подкорковые ядра, их строение и связи.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Basal_ganglia.png/800px-Basal_ganglia.png",
+      content: `<p>Хвостатое ядро, скорлупа, бледный шар, ограда, миндалина. Регулируют движение и тонус.</p>`,
+      fact: "Дисфункция базальных ядер приводит к гиперкинезам (непроизвольным движениям) или к паркинсонизму."
+    },
+    {
+      id: 50,
+      title: "Нервно-мышечные синапсы: строение, роль ацетилхолина, нарушения.",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Neuromuscular_junction.svg/800px-Neuromuscular_junction.svg.png",
+      content: `<p>Контакт аксона с мышцей. <strong>Ацетилхолин</strong> запускает сокращение. Нарушения: миастения, отравление кураре.</p>`,
+      fact: "Ботулотоксин (Ботокс) блокирует выброс ацетилхолина. Именно поэтому его используют для расслабления мышц и разглаживания морщин."
+    }
+  ];
+
+  const grid = document.getElementById('grid');
+  const modalOverlay = document.getElementById('modalOverlay');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalContent = document.getElementById('modalContent');
+  const closeBtn = document.getElementById('closeBtn');
+
+  topics.forEach(topic => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-num">Вопрос ${topic.id}</div>
+      <div class="card-title">${topic.title}</div>
+    `;
+    card.addEventListener('click', () => openModal(topic));
+    grid.appendChild(card);
+  });
+
+  function openModal(topic) {
+    modalTitle.textContent = topic.title;
+    
+    modalContent.innerHTML = `
+      <div class="modal-content">
+        ${topic.content}
+        
+        <img src="${topic.img}" alt="${topic.title}" class="topic-image" onerror="this.style.display='none'">
+
+        <div class="fact-box">
+          <strong>💡 Интересный факт:</strong>
+          ${topic.fact}
+        </div>
+      </div>
+    `;
+    
+    modalOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modalOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  closeBtn.addEventListener('click', closeModal);
+  modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modalOverlay.classList.contains('active')) closeModal();
+  });
+</script>
+</body>
+</html>
